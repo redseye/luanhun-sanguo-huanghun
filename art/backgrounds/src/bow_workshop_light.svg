@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only the lamps of: Bow workshop with stove, glue pots and bows; empty window and doorway -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><filter id="mist" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="26 13"/></filter>
+<filter id="mist2" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="50 22"/></filter>
+<filter id="b4" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b12" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="b40" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="40"/></filter>
+<filter id="print" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.0016 0.085" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.24  0 0 0 0 0.2  0 0 0 0 0.16  0.9 0 0 0 -0.4"/></filter>
+<filter id="fibre" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.55 0.7" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.18  0 1 0 0 -0.43"/></filter>
+<radialGradient id="q29" gradientUnits="userSpaceOnUse" cx="1676" cy="716" r="600"><stop offset="0" stop-color="#ffe9c2" stop-opacity="0.372"/><stop offset="0.1" stop-color="#fbd9a0" stop-opacity="0.252"/><stop offset="0.3" stop-color="#efc080" stop-opacity="0.186"/><stop offset="0.6" stop-color="#e6b478" stop-opacity="0.084"/><stop offset="1" stop-color="#e0ab6c" stop-opacity="0"/></radialGradient>
+<radialGradient id="q30" gradientUnits="userSpaceOnUse" cx="1676" cy="716" r="102.00000000000001"><stop offset="0" stop-color="#ffe9c2" stop-opacity="0.8"/><stop offset="0.3" stop-color="#fbd9a0" stop-opacity="0.4"/><stop offset="1" stop-color="#efc080" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#q29)"  d="M-20,-20 H1940 V1100 H-20 Z"/>
+<path fill="url(#q30)"  d="M-20,-20 H1940 V1100 H-20 Z"/>
+<g filter="url(#print)">
+<path fill="#e0a566" stroke="#8a4f33" stroke-width="1.6" stroke-linejoin="round" d="M1650.8,735 C1647.6,725.2 1656,719.4 1658.6,709.1 C1660.5,718.9 1667,724.6 1663.8,735 Z"/>
+<path fill="#e0a566" stroke="#8a4f33" stroke-width="1.6" stroke-linejoin="round" d="M1689,735 C1685.7,724.1 1694.1,717.7 1696.7,706.2 C1698.7,717.1 1705.2,723.5 1701.9,735 Z"/>
+<path fill="#e6ae6e" stroke="#8a4f33" stroke-width="1.6" stroke-linejoin="round" d="M1663.8,735 C1657.6,715.8 1673.6,704.8 1678.4,684.6 C1682.1,703.8 1694.4,714.8 1688.2,735 Z"/>
+<path fill="#f6dfb0"  d="M1655.1,735 C1653.3,729.5 1658,726.4 1659.4,720.6 C1660.5,726.1 1664.1,729.2 1662.3,735 Z"/>
+<path fill="#f6dfb0"  d="M1691.1,735 C1689.3,728.7 1694,725.1 1695.4,718.4 C1696.5,724.7 1700.1,728.4 1698.3,735 Z"/>
+<path fill="#f9e6bd"  d="M1670.2,735 C1667,723 1675.4,716 1678,703.3 C1680,715.4 1686.4,722.3 1683.2,735 Z"/>
+</g>
+</svg>

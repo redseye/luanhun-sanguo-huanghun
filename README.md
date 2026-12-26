@@ -12,7 +12,7 @@
 
 到 [Releases](https://github.com/redseye/luanhun-sanguo-huanghun/releases) 下載 `LuanHun-HuangHun-v0.1-beta-win64.zip`，解壓縮後雙擊 `亂魂傳奇-三國-黃魂篇.exe`。
 
-這裡只提供遊戲的發行檔，不含原始碼。
+這裡放的是遊戲的發行檔和美術圖，不含原始碼。
 
 需要 64 位元的 Windows 10 或 11，不必另外安裝任何東西。程式沒有數位簽章，Windows 若跳出「Windows 已保護您的電腦」，按「其他資訊」，再按「仍要執行」。
 
@@ -40,6 +40,22 @@
 | 八 | 漢中暗湧・鷹視狼顧 |
 | 九 | 定軍山・斬淵破陣 |
 | 十 | 建安二十五・孤光墜洛陽 |
+
+## 美術圖
+
+這個遊戲的美術圖都在 [`art`](art)，`png` 是成品，`src` 是同一張圖的 SVG 向量檔。立繪裡有後面章節才登場的人物，怕被劇透的話先玩再看。
+
+| | | | |
+|---|---|---|---|
+| ![少年黃忠](art/portraits/png/huangzhong_boy_preview.png) | ![孫堅](art/portraits/png/sunjian_preview.png) | ![周瑜](art/portraits/png/zhouyu_preview.png) | ![趙雲](art/portraits/png/zhaoyun_preview.png) |
+
+| 資料夾 | 內容 |
+|---|---|
+| [`art/portraits`](art/portraits) | 98 張人物立繪，檔名有 `_preview` 的是加了底色的同一張 |
+| [`art/backgrounds`](art/backgrounds) | 58 張場景背景 |
+| [`art/title`](art/title) | 標題畫 |
+
+圖畫保留所有權利，未經同意請勿轉載或另作他用。
 
 ## 操作
 

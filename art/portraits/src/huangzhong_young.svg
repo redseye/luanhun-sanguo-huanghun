@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Huang Zhong unmasked, 16 to 20 years old, late Eastern Han. Same eyes, brows, nose, ear and bow as huangzhong_mask.svg.
+     Ink #1b1a19 (greys come from opacity), skin #ebe3d4, cloth #cfc7b8, powder white #faf7ef.
+     Accents: eye glint #c9a227, lacquered bow #a8322a. Brush strokes are closed lens paths. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 768" width="512" height="768">
+<defs>
+  <!-- contour brush: wobbling edge, uneven ink load, slight bleed into the paper -->
+  <filter id="inkLine" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="7" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="4" seed="21"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 0 0 0 -0.5" result="load"/>
+    <feComposite in="line" in2="load" operator="in" result="ink"/>
+    <feGaussianBlur in="ink" stdDeviation="2.2"/>
+    <feComponentTransfer result="bleed"><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+    <feMerge><feMergeNode in="bleed"/><feMergeNode in="ink"/></feMerge>
+  </filter>
+  <!-- small brush for facial features and hair -->
+  <filter id="inkFine" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="12" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="4" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feColorMatrix in="wob" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 3 0 -0.6" result="load"/>
+    <feComposite in="line" in2="load" operator="in" result="ink"/>
+    <feGaussianBlur in="ink" stdDeviation="1.3"/>
+    <feComponentTransfer result="bleed"><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+    <feMerge><feMergeNode in="bleed"/><feMergeNode in="ink"/></feMerge>
+  </filter>
+  <!-- dry brush, bristle streaks along x; rotate the group to follow the stroke -->
+  <filter id="dry" filterUnits="userSpaceOnUse" x="-210" y="-80" width="932" height="932" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="6" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="10" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.009 0.3" numOctaves="3" seed="33"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -2.9" result="bristle"/>
+    <feComposite in="line" in2="bristle" operator="in"/>
+    <feGaussianBlur stdDeviation="0.5"/>
+  </filter>
+  <!-- slow drift that bends straight hair strokes into waves -->
+  <filter id="hairFlow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.01" numOctaves="2" seed="9" result="drift"/>
+    <feDisplacementMap in="SourceGraphic" in2="drift" scale="46" xChannelSelector="R" yChannelSelector="B"/>
+    <feGaussianBlur stdDeviation="0.35"/>
+  </filter>
+  <!-- wet wash: ragged pooling edge, mottled inside -->
+  <filter id="wash" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3" result="flow"/>
+    <feDisplacementMap in="SourceGraphic" in2="flow" scale="26" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feGaussianBlur in="shape" stdDeviation="1.5" result="sharp"/>
+    <feGaussianBlur in="shape" stdDeviation="9" result="soft"/>
+    <feComposite in="sharp" in2="soft" operator="arithmetic" k1="0" k2="1.15" k3="-0.45" k4="0" result="pool"/>
+    <feColorMatrix in="flow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 2.6 0 -0.45" result="mottle"/>
+    <feComposite in="pool" in2="mottle" operator="in"/>
+  </filter>
+  <!-- soft wash for volume, no hard edge -->
+  <filter id="washSoft" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="14" result="flow"/>
+    <feDisplacementMap in="SourceGraphic" in2="flow" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+  <!-- opaque underpainting -->
+  <filter id="powder" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1"/>
+  </filter>
+  <!-- bottom fade: a gradient whose edge is dragged into brush ends -->
+  <filter id="fadeBrush" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.005" numOctaves="4" seed="44"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.5  2 0 0 0 -0.5  0 0 0 0 0.5  0 0 0 0 1" result="drag"/>
+    <feDisplacementMap in="SourceGraphic" in2="drag" scale="64" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="fadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="735">
+    <stop offset="0" stop-color="#fff"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.72"/><stop offset="0.8" stop-color="#fff" stop-opacity="0.2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="fadeBottom" maskUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888">
+    <g filter="url(#fadeBrush)"><rect x="-60" y="-60" width="632" height="800" fill="url(#fadeGrad)"/></g>
+  </mask>
+  <radialGradient id="glintGlow"><stop offset="0" stop-color="#c9a227" stop-opacity="0.6"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></radialGradient>
+  <pattern id="hempWeave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+    <path d="M0,2 H7 M0,5.5 H7" stroke="#1b1a19" stroke-width="0.9" stroke-opacity="0.5"/>
+    <path d="M2,0 V7 M5.5,0 V7" stroke="#1b1a19" stroke-width="0.7" stroke-opacity="0.35"/>
+  </pattern>
+  <!-- young skin: steadier line, wider and softer washes than the old face -->
+  <filter id="inkFace" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="12" result="wob"/>
+    <feDisplacementMap in="SourceGraphic" in2="wob" scale="2" xChannelSelector="R" yChannelSelector="G" result="line"/>
+    <feGaussianBlur in="line" stdDeviation="1.2"/>
+    <feComponentTransfer result="bleed"><feFuncA type="linear" slope="0.3"/></feComponentTransfer>
+    <feGaussianBlur in="line" stdDeviation="0.3" result="ink"/>
+    <feMerge><feMergeNode in="bleed"/><feMergeNode in="ink"/></feMerge>
+  </filter>
+  <filter id="washFace" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="flow"/>
+    <feDisplacementMap in="SourceGraphic" in2="flow" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="6"/>
+  </filter>
+  <!-- one wet stroke on skin: soft body, faint pooled edge -->
+  <filter id="washPlane" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="26" result="flow"/>
+    <feDisplacementMap in="SourceGraphic" in2="flow" scale="16" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feGaussianBlur in="shape" stdDeviation="2" result="sharp"/>
+    <feGaussianBlur in="shape" stdDeviation="10" result="soft"/>
+    <feComposite in="sharp" in2="soft" operator="arithmetic" k1="0" k2="1" k3="-0.4" k4="0" result="pool"/>
+    <feColorMatrix in="flow" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.8 0 -0.05" result="quiet"/>
+    <feComposite in="pool" in2="quiet" operator="in"/>
+  </filter>
+  <!-- plain dark cloth: broad, quiet mottling -->
+  <filter id="washCloth" filterUnits="userSpaceOnUse" x="-60" y="-60" width="632" height="888" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="4" seed="3" result="flow"/>
+    <feDisplacementMap in="SourceGraphic" in2="flow" scale="20" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feGaussianBlur in="shape" stdDeviation="1.5" result="sharp"/>
+    <feGaussianBlur in="shape" stdDeviation="9" result="soft"/>
+    <feComposite in="sharp" in2="soft" operator="arithmetic" k1="0" k2="1.15" k3="-0.35" k4="0" result="pool"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.008" numOctaves="3" seed="18"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 0.12" result="quiet"/>
+    <feComposite in="pool" in2="quiet" operator="in"/>
+  </filter>
+  <clipPath id="neckShape"><path d="M224,390 C224,420 218,446 208,474 L196,540 L340,520 L345,420 C340,392 340,364 346,330 L318,316 Z"/></clipPath>
+  <clipPath id="faceShape"><path d="M152,226 C148,240 145,252 147,264 C150,276 152,284 150,294 C147,304 146,314 149,328 C152,348 160,370 169,390 C175,404 186,415 202,416 C214,416 226,408 240,400 C262,388 284,374 298,362 C310,350 318,338 320,322 C328,300 326,250 310,220 C280,190 186,190 152,226 Z"/></clipPath>
+  <linearGradient id="irisInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a19"/><stop offset="0.55" stop-color="#1b1a19"/><stop offset="1" stop-color="#55514b"/></linearGradient>
+  <clipPath id="eyeNear"><path d="M214,291 C222,281 232,277.5 243,277.5 C253,277.5 261,281 268,285.5 C255,292.5 232,295 214,291 Z"/></clipPath>
+  <clipPath id="eyeFar"><path d="M187,292.5 C181,285 173,282.5 165,283 C159,284 155,287.5 152,291 C163,296 177,296.5 187,292.5 Z"/></clipPath>
+</defs>
+
+<g id="figure" mask="url(#fadeBottom)">
+
+  <g id="backwash" filter="url(#wash)" fill="#1b1a19">
+    <path fill-opacity="0.13" d="M330,96 C392,60 462,104 474,200 C482,280 474,350 452,420 C410,410 384,360 376,290 C370,220 346,150 330,96 Z"/>
+  </g>
+
+  <g id="bow" transform="translate(-2 34)">
+    <path filter="url(#inkFine)" fill="#1b1a19" fill-opacity="0.8" d="M426,86 C402,170 372,252 344,334 C376,254 407,172 430,88 Z"/>
+    <path filter="url(#powder)" fill="#d8d0c1" d="M392,440 C420,376 458,300 450,222 C444,164 417,134 424,88 C428,60 446,42 468,32 L476,42 C458,50 443,68 440,92 C436,130 467,160 474,220 C482,300 444,384 418,448 Z"/>
+    <path filter="url(#inkLine)" fill="#a8322a" d="M392,440 C420,376 458,300 450,222 C444,164 417,134 424,88 C428,60 446,42 468,32 L476,42 C458,50 443,68 440,92 C436,130 467,160 474,220 C482,300 444,384 418,448 Z"/>
+    <path filter="url(#washSoft)" fill="#1b1a19" fill-opacity="0.7" d="M408,440 C436,382 474,300 465,221 C459,162 430,132 436,90 C440,64 456,46 473,38 L478,42 C460,50 445,68 442,92 C438,130 469,160 476,220 C484,300 446,384 420,448 Z"/>
+    <g filter="url(#inkLine)" fill="#1b1a19">
+      <path fill-opacity="0.85" d="M396,434 C424,372 457,300 449,224 C461,300 427,378 396,434 Z M449,224 C443,166 414,136 422,86 C426,58 446,40 469,31 C450,44 430,62 426,90 C420,134 448,164 449,224 Z"/>
+      <path d="M478,41 C460,50 445,68 442,93 C438,130 469,160 476,220 C484,300 446,384 424,436 C441,380 477,300 470,221 C463,162 432,131 437,92 C441,66 457,48 478,41 Z"/>
+      <path fill-opacity="0.9" d="M431,68 C438,52 452,39 468,31 L478,42 C464,48 452,58 445,72 C441,68 436,66 431,68 Z"/>
+      <path d="M448,212 Q462,221 477,208 Q464,227 448,212 Z M447,203 Q461,212 475,199 Q463,218 447,203 Z M419,92 Q430,98 444,91 Q432,106 419,92 Z M419,86 Q431,92 445,84 Q432,98 419,86 Z"/>
+    </g>
+    <path filter="url(#inkFine)" fill="#ebe3d4" fill-opacity="0.45" d="M456,226 C463,290 442,350 420,396 C436,350 455,290 456,226 Z M432,96 C428,128 446,158 453,190 C442,160 424,130 432,96 Z"/>
+  </g>
+
+  <g id="neck" transform="translate(-2 26) rotate(-1.5 290 380)">
+    <path filter="url(#powder)" fill="#8d8679" d="M222,436 L209,456 L203,484 L220,484 Z"/>
+    <path filter="url(#powder)" fill="#e6ddcd" d="M224,390 C224,420 218,446 208,474 L196,540 L340,520 L345,420 C340,392 340,364 346,330 L318,316 Z"/>
+    <g clip-path="url(#neckShape)"><g filter="url(#washFace)" fill="#1b1a19">
+      <path filter="url(#washPlane)" fill-opacity="0.72" d="M196,404 C240,410 288,380 320,318 L372,324 C366,372 366,400 372,432 C316,418 268,428 206,452 Z"/>
+      <path fill-opacity="0.34" d="M350,400 C332,440 300,480 262,506 L350,530 Z"/>
+      <path fill-opacity="0.22" d="M216,452 C224,458 230,466 230,478 C222,474 214,466 212,460 Z"/>
+    </g></g>
+    <g filter="url(#inkFace)" fill="#1b1a19">
+      <!-- throat with a small Adam's apple, nape, neck tendon -->
+      <path fill-opacity="0.85" d="M223,416 C223,430 220,438 214,446 C211,451 213,456 212,463 C210,471 208,477 205,484 C207,475 209,468 209,461 C208,454 208,449 212,444 C218,436 221,428 223,416 Z"/>
+      <path fill-opacity="0.75" d="M347,338 C342,364 342,392 347,424 C340,396 339,364 347,338 Z"/>
+      <path fill-opacity="0.4" d="M320,356 C306,404 276,450 240,482 C274,446 302,404 320,356 Z M214,488 C222,494 230,496 240,494 C230,500 220,498 214,488 Z"/>
+    </g>
+  </g>
+
+  <g id="body" transform="translate(20 0) scale(0.93 1)">
+    <path filter="url(#powder)" fill="#bdb5a6" d="M352,428 C362,456 392,470 430,484 C464,500 480,540 484,600 L488,770 L74,770 C76,690 80,610 98,556 C112,524 150,508 190,494 L212,556 L330,450 Z"/>
+    <g filter="url(#washCloth)" fill="#1b1a19">
+      <path fill-opacity="0.8" d="M352,430 C362,456 392,470 430,484 C464,500 480,540 484,600 L488,770 L74,770 C76,690 80,610 98,556 C112,524 150,508 190,496 L210,560 L330,470 Z"/>
+      <path fill-opacity="0.5" d="M236,580 C290,548 344,506 366,462 C386,500 400,560 402,640 L400,770 L140,770 C146,700 180,622 236,580 Z"/>
+    </g>
+    <g filter="url(#washSoft)" fill="#1b1a19">
+      <path fill-opacity="0.6" d="M408,556 C396,620 394,700 398,770 L366,770 C370,700 384,620 408,556 Z M128,566 C118,630 118,700 124,770 L150,770 C144,700 142,630 128,566 Z"/>
+    </g>
+    <g transform="rotate(24 256 384)"><g filter="url(#dry)" fill="#1b1a19">
+      <path transform="rotate(-24 256 384)" d="M348,428 C360,452 394,466 434,480 C468,494 486,540 490,600 C478,550 460,520 426,504 C388,490 352,474 348,428 Z"/>
+    </g></g>
+    <g filter="url(#inkLine)" fill="#1b1a19">
+      <path d="M352,430 C364,458 396,470 432,483 C466,498 484,542 488,604 C489,640 488,670 486,700 C484,660 482,630 480,602 C474,548 458,510 428,494 C394,480 360,466 352,430 Z"/>
+      <path d="M196,490 C152,504 110,518 95,556 C80,600 76,650 76,702 C82,660 86,610 104,562 C118,530 152,510 196,490 Z"/>
+      <!-- folds: few and sharp, pulled from the armpits -->
+      <path fill-opacity="0.95" d="M406,552 C398,610 394,670 397,730 C385,670 390,606 406,552 Z M404,556 C378,590 346,612 304,628 C346,604 378,582 404,556 Z M402,576 C384,622 354,656 316,680 C354,648 382,616 402,576 Z M126,566 C118,620 116,670 121,724 C109,670 111,616 126,566 Z M128,574 C146,600 164,614 186,620 C160,620 140,604 128,574 Z"/>
+      <path fill-opacity="0.75" d="M440,520 C454,556 460,600 457,650 C451,602 447,560 440,520 Z M106,600 C98,640 96,680 100,716 C92,680 92,640 106,600 Z"/>
+    </g>
+  </g>
+
+  <g id="collar">
+    <!-- far lapel underneath, near lapel on top: left over right, as the living wear it -->
+    <path filter="url(#powder)" fill="#a39b8d" d="M216,464 C205,486 206,532 224,556 L204,572 C184,546 180,508 198,480 C204,472 210,466 216,464 Z"/>
+    <path filter="url(#washSoft)" fill="#1b1a19" fill-opacity="0.65" d="M212,470 C202,490 202,534 220,558 L204,572 C184,546 180,508 198,480 Z"/>
+    <path filter="url(#powder)" fill="#f1ebdf" d="M334,430 C310,482 258,522 204,556 C168,582 136,628 112,720 L122,724 C146,640 180,592 214,568 C268,534 322,494 344,432 Z"/>
+    <path filter="url(#powder)" fill="#a39b8d" d="M342,420 C324,482 270,526 210,562 C172,590 142,640 118,730 L146,740 C166,660 196,606 234,580 C294,542 350,500 364,446 C362,432 354,420 342,420 Z"/>
+    <path filter="url(#washSoft)" fill="#1b1a19" fill-opacity="0.68" d="M350,426 C332,490 276,530 216,566 C180,592 150,642 126,730 L148,740 C168,660 198,608 236,582 C296,544 352,502 365,448 Z"/>
+    <g filter="url(#inkLine)" fill="#1b1a19">
+      <path d="M344,418 C328,484 270,528 211,563 C174,590 144,640 118,730 C136,640 166,586 207,558 C264,522 320,480 344,418 Z"/>
+      <path d="M343,419 C356,418 367,430 367,448 C352,504 298,546 238,584 C200,610 170,662 148,742 C162,660 192,604 234,578 C292,540 344,498 358,448 C358,434 354,424 343,419 Z"/>
+      <path fill-opacity="0.9" d="M217,462 C206,486 207,532 224,555 C204,536 198,492 217,462 Z M200,478 C182,508 186,546 204,572 C180,550 172,506 200,478 Z"/>
+      <path fill-opacity="0.7" d="M330,440 C304,486 258,520 206,552 C256,516 302,480 330,440 Z"/>
+    </g>
+  </g>
+
+  <!-- the head sits upright on a long neck -->
+  <g id="head" transform="translate(-2 26) rotate(-1.5 290 380)">
+
+  <g id="face">
+    <path id="faceBase" filter="url(#powder)" fill="#ebe3d4" d="M152,226 C148,240 145,252 147,264 C150,276 152,284 150,294 C147,304 146,314 149,328 C152,348 160,370 169,390 C175,404 186,415 202,416 C214,416 226,408 240,400 C262,388 284,374 298,362 C310,350 318,338 320,322 C328,300 326,250 310,220 C280,190 186,190 152,226 Z"/>
+    <g clip-path="url(#faceShape)"><g id="faceWash" filter="url(#washFace)" fill="#1b1a19">
+      <path fill-opacity="0.28" d="M150,222 C190,196 262,192 312,216 L306,238 C260,214 196,214 150,244 Z"/>
+      <path fill-opacity="0.44" d="M200,272 C220,262 252,260 282,270 C276,280 262,277 246,276 C228,276 214,283 207,298 C201,292 198,282 200,272 Z"/>
+      <path fill-opacity="0.4" d="M148,266 C164,260 184,264 195,276 C182,277 162,277 150,291 Z"/>
+      <path fill-opacity="0.4" d="M196,282 C199,304 206,318 213,332 C208,346 192,349 178,345 C188,336 193,316 196,282 Z"/>
+      <!-- near side plane: temple, hollow under the cheekbone, jaw; one shape, one tone -->
+      <path fill-opacity="0.2" d="M302,224 C322,256 326,300 318,328 C304,356 274,380 244,396 C254,376 272,356 284,334 C292,300 292,262 302,224 Z"/>
+      <path fill-opacity="0.13" d="M284,312 C264,322 246,340 238,366 C234,382 236,392 240,396 C258,380 280,356 292,330 Z"/>
+      <path fill-opacity="0.42" d="M172,384 C184,389 198,388 208,382 C204,396 184,399 172,384 Z"/>
+      <path fill-opacity="0.28" d="M172,346 C184,351 196,351 206,346 C202,354 194,359 186,361 C178,358 174,352 172,346 Z"/>
+      <path fill-opacity="0.3" d="M149,332 C154,346 160,366 170,388 C160,378 150,356 149,332 Z"/>
+      <path fill-opacity="0.34" d="M168,362 C182,360 202,361 218,369 C200,371 180,372 164,369 Z"/>
+    </g></g>
+    <path filter="url(#wash)" fill="#1b1a19" fill-opacity="0.1" d="M168,232 C200,214 256,212 288,230 C296,270 292,310 270,340 C246,366 220,384 196,396 C178,380 164,350 160,320 C164,290 160,262 168,232 Z"/>
+    <path id="sidePlane" filter="url(#washPlane)" fill="#1b1a19" fill-opacity="0.36" d="M304,226 C326,258 328,302 320,330 C306,358 276,382 246,398 C252,382 262,368 274,352 C288,334 296,318 297,300 C300,276 298,252 304,226 Z"/>
+    <g id="faceLines" filter="url(#inkFace)" fill="#1b1a19">
+      <!-- contour: thin, broken, weight only at the cheekbone and the chin -->
+      <path fill-opacity="0.8" d="M153,224 C149,238 147,250 148,262 C149,268 151,274 152,279 C148,273 146,268 145.5,262 C145,248 148,236 153,224 Z M150,296 C147,306 146.5,316 149,329 C151,340 154,350 158,361 C152,350 148.5,340 146.5,330 C144.5,316 145.5,306 150,296 Z"/>
+      <path fill-opacity="0.8" d="M161,368 C164,376 167,384 171,392 C177,405 188,414 202,415 C188,417.5 175,408 168.5,394 C165,385 162.5,376 161,368 Z M204,415.5 C214,415 224,409 236,402 C225,411 214,417.5 204,415.5 Z"/>
+      <path fill-opacity="0.8" d="M262,388 C276,380 288,372 298,362 C309,351 316,340 319,324 C318,342 311,354 300,365 C289,375 276,383 262,388 Z"/>
+      <!-- nose: the same nose as under the mask, line only at the tip -->
+      <path fill-opacity="0.35" d="M194,276 C191,289 184,301 176,312 C182,301 188,290 194,276 Z"/>
+      <path fill-opacity="0.85" d="M176,312 C169,321 163.5,328 165.5,335.5 C167.5,341 174,342.5 180,343.5 C174,344.5 167,343 163.5,337 C160.5,328.5 168,320 176,312 Z M177,343 C182,339 189,340 193,344 C188,346 182,346 177,343 Z"/>
+      <path fill-opacity="0.5" d="M201,327 C206.5,330 209.5,336.5 205,343 C203,345.5 200,346.5 198,346 C202,343 204.5,338 203.8,333 C203.2,330.5 202.4,328.6 201,327 Z"/>
+      <!-- mouth: shut and level -->
+      <path fill-opacity="0.9" d="M163,370 C170,368.6 176,369.4 183,371.2 C194,368.8 207,369.4 220,372 C209,372.6 196,372.6 184,374 C176,373 169,371.8 163,370 Z"/>
+      <path fill-opacity="0.45" d="M217,370.5 C221,371 224,372.6 225.5,375 C221.5,374.8 218.6,373 217,370.5 Z M180,385 C187,387.4 194,386.6 200,384 C195,389 186,389.4 180,385 Z"/>
+    </g>
+  </g>
+
+  <g id="hair">
+    <path id="hairBase" filter="url(#powder)" fill="#57534c" d="M150,234 C144,196 164,166 204,150 C232,140 260,138 282,136 C300,134 322,138 336,148 C366,168 382,214 370,262 C366,290 358,316 346,340 C340,336 334,330 330,326 L322,302 C314,280 314,250 304,230 C288,208 250,198 214,202 C186,206 164,216 150,234 Z"/>
+    <path filter="url(#wash)" fill="#1b1a19" fill-opacity="0.8" d="M150,230 C146,196 166,166 206,150 C232,141 260,139 282,137 C300,135 322,139 336,149 C366,168 382,214 370,262 C366,290 358,312 348,332 L326,300 C316,280 314,250 304,228 C288,206 250,196 214,200 C186,204 164,214 150,230 Z"/>
+    <g filter="url(#inkLine)" fill="#1b1a19">
+      <path d="M150,238 C142,196 164,162 208,146 C234,138 262,136 284,134 C250,144 214,152 188,168 C164,184 154,206 150,238 Z M326,142 C364,160 386,212 373,264 C369,296 360,322 346,344 C354,318 360,292 363,262 C370,214 356,170 326,142 Z"/>
+      <path fill-opacity="0.95" d="M158,222 C166,190 206,162 276,142 C218,168 180,192 158,222 Z M184,208 C206,184 240,166 284,145 C246,172 216,190 184,208 Z M214,202 C234,184 260,166 292,147 C268,172 242,190 214,202 Z M246,201 C264,186 282,168 298,149 C288,174 270,192 246,201 Z M272,207 C288,192 300,172 304,150 C306,176 294,198 272,207 Z M292,218 C308,200 316,176 311,151 C324,176 314,206 292,218 Z M306,238 C328,214 332,182 318,151 C340,180 334,216 306,238 Z M316,262 C346,232 350,190 324,150 C358,186 354,234 316,262 Z M348,300 C366,256 364,200 334,154 C376,200 376,258 348,300 Z"/>
+    </g>
+    <path filter="url(#inkFine)" fill="#1b1a19" fill-opacity="0.75" d="M160,222 C162,212 170,202 182,196 C174,206 168,214 160,222 Z M172,216 C176,206 184,198 196,192 C188,202 181,210 172,216 Z M188,210 C194,200 204,194 214,190 C206,198 198,205 188,210 Z M204,207 C212,198 222,192 234,189 C224,196 216,203 204,207 Z M224,205 C232,196 242,191 254,189 C244,196 236,202 224,205 Z M244,206 C252,198 262,193 272,192 C264,199 256,204 244,206 Z M262,209 C270,202 278,198 288,197 C282,204 274,208 262,209 Z M278,216 C286,210 292,206 300,206 C296,212 290,216 278,216 Z M290,226 C298,222 304,218 310,218 C306,224 300,228 290,226 Z M298,240 C306,236 312,232 318,232 C314,238 308,242 298,240 Z M304,254 C312,252 318,248 324,248 C320,254 314,258 304,254 Z"/>
+    <!-- light between the strands -->
+    <path filter="url(#inkFine)" fill="#cfc7b8" fill-opacity="0.5" d="M172,212 C190,186 226,164 278,144 C230,168 198,188 172,212 Z M200,203 C222,182 250,166 288,147 C256,168 228,186 200,203 Z M260,202 C276,188 292,170 300,151 C294,172 280,190 260,202 Z M330,250 C350,224 350,190 330,156 C346,188 344,222 330,250 Z"/>
+    <!-- premature white at both temples -->
+    <path id="whiteStrands" filter="url(#inkFine)" fill="#faf7ef" d="M298,224 C314,204 320,178 313,150 C326,178 320,208 300,230 Z M306,238 C326,216 330,184 319,152 C335,184 331,220 309,246 Z M313,254 C334,230 338,196 324,154 C344,194 340,234 315,262 Z M153,232 C158,200 184,174 228,156 C192,178 168,202 159,226 Z M156,240 C156,218 168,200 186,186 C174,202 164,218 156,240 Z"/>
+  </g>
+
+  <g id="ear">
+    <path filter="url(#powder)" fill="#e6ddcd" d="M328,276 C334,262 354,264 354,284 C353,302 345,318 336,330 C330,334 325,328 326,316 C324,302 324,288 328,276 Z"/>
+    <path filter="url(#washSoft)" fill="#1b1a19" fill-opacity="0.35" d="M334,282 C344,276 348,290 342,304 C338,314 332,320 330,310 C332,298 330,290 334,282 Z"/>
+    <g filter="url(#inkFace)" fill="#1b1a19">
+      <path fill-opacity="0.85" d="M328,280 C333,262 354,264 355,284 C355,302 346,318 337,329 C333,332 329,328 328,321 C331,326 333,326 336,322 C345,310 352,298 352,285 C350,269 335,267 328,280 Z"/>
+      <path fill-opacity="0.55" d="M333,282 C339,273 349,277 348,290 C346,301 339,308 337,316 C335,306 344,299 345,289 C345,280 338,279 333,282 Z M329,296 C334,294 337,298 335,304 C333,308 330,310 328,309 C331,305 333,300 329,296 Z"/>
+    </g>
+  </g>
+
+  <g id="topknot">
+    <path filter="url(#powder)" fill="#57534c" d="M280,140 C264,128 268,106 288,97 C308,89 334,92 346,106 C352,120 342,136 324,146 Z"/>
+    <path filter="url(#washCloth)" fill="#1b1a19" fill-opacity="0.85" d="M280,140 C264,128 268,106 288,97 C308,89 334,92 346,106 C352,120 342,136 324,146 Z"/>
+    <g filter="url(#inkLine)" fill="#1b1a19">
+      <path d="M282,140 C260,128 264,102 288,94 C304,89 318,89 330,93 C312,94 296,97 285,104 C272,114 270,128 282,140 Z M346,104 C354,120 344,138 324,148 C336,136 344,122 346,104 Z"/>
+      <!-- coil of hair and the loose tip that escapes it -->
+      <path fill-opacity="0.95" d="M280,130 C288,112 308,102 338,104 C314,110 296,118 280,130 Z M294,138 C304,122 322,112 346,114 C326,120 310,128 294,138 Z M328,96 C342,86 360,84 380,92 C362,91 348,95 338,104 Z M334,102 C350,96 366,98 380,108 C364,105 350,106 340,112 Z M318,92 C328,82 342,76 358,76 C344,82 334,88 328,96 Z"/>
+    </g>
+    <path filter="url(#inkFine)" fill="#cfc7b8" fill-opacity="0.45" d="M284,124 C294,110 312,103 334,103 C314,108 298,115 284,124 Z M302,134 C312,122 326,115 342,115 C328,120 314,127 302,134 Z"/>
+    <!-- plain cloth strip and its tails -->
+    <path filter="url(#powder)" fill="#d8d0c1" d="M280,136 C292,146 310,150 328,142 L332,152 C314,162 290,158 276,146 Z M328,144 C350,142 366,152 378,170 C388,186 400,192 414,192 C402,202 386,200 374,186 C362,170 350,158 330,154 Z M326,150 C340,158 350,174 352,194 C353,208 358,218 366,226 C352,224 343,212 342,196 C340,178 334,164 324,156 Z"/>
+    <g filter="url(#inkFine)" fill="#1b1a19">
+      <path fill-opacity="0.95" d="M279,134 C292,145 310,149 329,141 C312,155 290,153 279,134 Z M275,146 C290,159 314,163 333,152 C316,169 288,167 275,146 Z"/>
+      <path fill-opacity="0.8" d="M330,143 C352,140 368,151 380,169 C389,184 400,191 415,191 C398,196 386,189 376,173 C364,155 350,147 330,143 Z M332,154 C350,159 362,171 373,187 C382,198 392,201 402,199 C390,206 378,202 369,190 C358,175 348,164 332,154 Z M326,150 C342,158 352,174 354,194 C355,208 360,218 368,227 C354,220 350,208 349,195 C348,176 340,162 326,150 Z M324,157 C334,166 339,180 341,197 C342,212 350,222 362,226 C346,226 338,214 337,198 C336,182 332,168 324,157 Z"/>
+    </g>
+  </g>
+
+  <g id="eyes">
+    <g fill="#f4efe4">
+      <path d="M214,291 C222,281 232,277.5 243,277.5 C253,277.5 261,281 268,285.5 C255,292.5 232,295 214,291 Z M187,292.5 C181,285 173,282.5 165,283 C159,284 155,287.5 152,291 C163,296 177,296.5 187,292.5 Z"/>
+    </g>
+    <circle cx="241" cy="284.5" r="8.8" fill="url(#irisInk)" clip-path="url(#eyeNear)"/>
+    <circle cx="170.5" cy="288.5" r="6.8" fill="url(#irisInk)" clip-path="url(#eyeFar)"/>
+    <g filter="url(#inkFace)" fill="#1b1a19">
+      <!-- lids: long, flat, sharp at the outer corner -->
+      <path d="M210,293.5 C219,281 230,274 243,274 C255,274 264,279 277,283 C264,284 254,281 243,280.5 C231,280.5 221,285 210,293.5 Z"/>
+      <path d="M189.5,294 C183,284 174,279.5 164,280.5 C157,282 152,286 148.5,291 C156,287.5 162,286 168,286 C177,286 184,289.5 189.5,294 Z"/>
+      <path fill-opacity="0.45" d="M224,294 C238,297 254,293 267,286.5 C254,296 238,299 224,294 Z M157,294 C165,297.5 176,297.5 184,295 C176,300 164,300 157,294 Z"/>
+      <path fill-opacity="0.4" d="M216,281 C226,272 248,269 272,278 C248,272 230,274 216,281 Z M186,285 C178,278.5 167,276.5 156,280.5 C167,279 177,281 186,285 Z"/>
+      <!-- brows: the same arch as under the mask, before the powder; square inner end -->
+      <path fill-opacity="0.9" d="M209,266 C223,260 239,256 255,256 C269,257 281,262 292,271 C279,267 265,264 251,264 C236,264 221,268 209,273 C207,271 207,268 209,266 Z"/>
+      <path fill-opacity="0.9" d="M190,276 C184,270.5 174,267 163,267 C154,267 149,269.5 145,274 C147,266.5 154,262 163,261.5 C175,261.5 185,265 190,270 C191,272 191,274.5 190,276 Z"/>
+      <path fill-opacity="0.7" d="M204,274 C208,267 214,262 222,259 C216,265 211,270 204,274 Z M214,268 C221,261 230,257 241,255.5 C231,260 223,264 214,268 Z M193,277 C191,272 187,268 180,264.5 C187,265.5 192,270 193,277 Z"/>
+    </g>
+    <circle cx="167.8" cy="286.6" r="1" fill="#f4efe4" fill-opacity="0.85"/><circle cx="237" cy="283" r="1.3" fill="#f4efe4" fill-opacity="0.85"/>
+  </g>
+
+  <g id="looseStrands" filter="url(#inkFine)">
+    <path fill="#1b1a19" fill-opacity="0.9" d="M222,190 C186,196 156,222 145,262 C141,280 139,296 128,312 C143,303 148,288 151,270 C160,232 186,206 222,190 Z M206,192 C174,200 150,222 139,254 C136,266 134,276 127,286 C138,280 142,270 145,258 C154,230 176,208 206,192 Z M236,192 C214,196 196,206 184,222 C200,210 216,202 236,192 Z M296,222 C306,238 309,254 307,272 C305,254 302,238 296,222 Z M346,330 C347,348 354,360 366,366 C358,356 353,344 352,328 Z M338,334 C338,352 342,366 351,376 C346,362 344,348 344,334 Z M308,240 C320,272 318,312 307,350 C303,370 305,384 312,398 C299,386 296,368 301,348 C311,312 314,274 308,240 Z"/>
+    <path fill="#faf7ef" d="M214,190 C180,200 156,222 146,256 C142,272 139,286 133,298 C143,288 147,274 150,259 C159,230 182,206 214,190 Z M313,250 C324,280 322,316 312,350 C308,366 309,376 314,386 C304,376 303,364 307,349 C316,316 319,282 313,250 Z"/>
+  </g>
+
+  <g id="accent">
+    <circle cx="246" cy="287.5" r="5.5" fill="url(#glintGlow)" clip-path="url(#eyeNear)"/>
+    <path fill="#c9a227" d="M248.6,283.5 C249,287.5 246.5,291 241.6,292.4 C240,292.4 239,292 238.4,291.4 C242.4,290.4 246.4,287.6 248.6,283.5 Z"/>
+  </g>
+  </g>
+</g>
+
+<g id="splatter" filter="url(#inkFine)" fill="#1b1a19">
+  <path fill-opacity="0.55" d="M84,452 a2.4,2 0 1,0 0.1,0 Z M70,470 a1.5,1.3 0 1,0 0.1,0 Z M494,452 a1.8,1.5 0 1,0 0.1,0 Z"/>
+</g>
+</svg>
