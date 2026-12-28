@@ -21,7 +21,7 @@
 - 十章劇情，59 場戰鬥，每一章都有一場章節 BOSS 戰。
 - 格子戰棋，以潛行和看破為主：敵人的視野、下一步和聲響都看得見，硬拚多半贏不了。
 - 有分支、支線，以及八個走岔了的假設結局。選擇會在後面的章節得到回應。
-- 劇情直接在戰棋地圖上演出，對話有人物立繪。
+- 劇情直接在戰棋地圖上演出，對話有人物立繪，棋子也用立繪的半身像。
 - 自動存檔，另有三格手動存檔。讀過的記錄收在「見聞錄」，隨時可以重讀。
 
 | | |
@@ -43,7 +43,7 @@
 
 ## 美術圖
 
-這個遊戲的美術圖都在 [`art`](art)，`png` 是成品，`src` 是同一張圖的 SVG 向量檔。立繪裡有後面章節才登場的人物，怕被劇透的話先玩再看。
+遊戲的立繪、背景和標題畫都在 [`art`](art)，`png` 是成品。背景和標題畫的 `src` 是同一張圖的 SVG 向量檔；立繪的 `src` 是同一個人物的 SVG 動漫版，遊戲裡用的是重新繪製的厚塗版。立繪裡有後面章節才登場的人物，怕被劇透的話先玩再看。
 
 | | | | |
 |---|---|---|---|
@@ -51,7 +51,7 @@
 
 | 資料夾 | 內容 |
 |---|---|
-| [`art/portraits`](art/portraits) | 98 張人物立繪，檔名有 `_preview` 的是加了底色的同一張 |
+| [`art/portraits`](art/portraits) | 96 張人物立繪，檔名有 `_preview` 的是加了底色的同一張；`huangzhong_mask` 和 `huangzhong_young` 是另外兩張沒有用在遊戲裡的舊稿 |
 | [`art/backgrounds`](art/backgrounds) | 58 張場景背景 |
 | [`art/title`](art/title) | 標題畫 |
 
@@ -89,3 +89,8 @@
 - [.NET](https://dotnet.microsoft.com/)（MIT）
 - [ink](https://github.com/inkle/ink)（MIT）
 - [霞鶩文楷 TC](https://github.com/lxgw/LxgwWenkaiTC)、[思源宋體](https://github.com/notofonts/noto-cjk)（SIL OFL 1.1）
+
+圖畫使用的 AI 繪圖模型與工具：
+
+- 人物立繪由 AI 繪圖模型依本作的線稿上色繪成：[MeinaMix](https://civitai.com/models/7240) by Meina（CreativeML OpenRAIL-M）、ControlNet lineart anime 與 openpose（OpenRAIL）、IP-Adapter（Apache-2.0）、Hyper-SD、Real-ESRGAN（BSD-3）、anime-seg（Apache-2.0）
+- 戰棋的景物用同一個繪圖模型繪成，以 BiRefNet lite by ZhengPeng7（MIT）去背
